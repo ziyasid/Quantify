@@ -1,0 +1,161 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@{
+    ViewData["Title"] = "Assign Subjects to Tests";
+}
+<style>
+.assign-form-container {
+    background: #fff;
+    border: 2px solid #0099d8;
+    border-radius: 2px;
+    margin: 16px 0;
+    box-sizing: border-box;
+}
+.assign-form-header {
+    background: #0099d8;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 600;
+    padding: 14px 22px;
+    border-bottom: 1px solid #0099d8;
+}
+.assign-form-body {
+    padding: 32px 22px 22px 22px;
+}
+.assign-form-label {
+    font-weight: 600;
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #555;
+}
+.assign-form-select {
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    padding: 10px 12px;
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: #888;
+    background: #fff;
+}
+.btn-submit {
+    background: #0099d8;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    border: none;
+    border-radius: 2px;
+    padding: 8px 18px;
+    cursor: pointer;
+}
+.btn-submit:hover {
+    background: #007bb5;
+}
+table tbody tr:nth-child(even) {
+    background: #eaf3ff;
+}
+table tbody tr:nth-child(odd) {
+    background: white;
+}
+table thead {
+    background: #f1faff;
+}
+.action-btn {
+    min-width: 90px;
+    font-size: 16px;
+    border-radius: 2px;
+    border: none;
+    padding: 8px 18px;
+    cursor: pointer;
+}
+</style>
+<div class="container mt-4">
+    <div class="assign-form-container">
+        <div class="assign-form-header">
+            Assign Subjects to Tests
+        </div>
+        <div class="assign-form-body">
+            <!-- Select Test -->
+            <div class="mb-3">
+                <label class="assign-form-label">Select Test</label>
+                <select class="assign-form-select">
+                    <option selected disabled>-- Select Test --</option>
+                    <option>Math Final Test</option>
+                    <option>Science Mock Exam</option>
+                    <option>Commerce Entry Test</option>
+                </select>
+            </div>
+            <!-- Select Subject -->
+            <div class="mb-3">
+                <label class="assign-form-label">Select Subject</label>
+                <select class="assign-form-select">
+                    <option selected disabled>-- Select Subject --</option>
+                    <option>Mathematics</option>
+                    <option>Physics</option>
+                    <option>Chemistry</option>
+                    <option>Biology</option>
+                    <option>Accountancy</option>
+                </select>
+            </div>
+            <!-- Topic Selection -->
+            <div class="mb-3">
+                <label class="assign-form-label">Select Topic</label>
+                <select class="assign-form-select">
+                    <option selected disabled>-- Select Topic --</option>
+                    <option>Algebra</option>
+                    <option>Trigonometry</option>
+                    <option>Mechanics</option>
+                    <option>Organic Chemistry</option>
+                    <option>Reproduction in Plants</option>
+                </select>
+            </div>
+            <!-- Difficulty Level -->
+            <div class="mb-4">
+                <label class="assign-form-label">Difficulty Level</label>
+                <select class="assign-form-select">
+                    <option selected disabled>-- Select Level --</option>
+                    <option>Easy</option>
+                    <option>Medium</option>
+                    <option>Hard</option>
+                </select>
+            </div>
+            <!-- Add Button -->
+            <button class="btn-submit mb-4">Assign Subject</button>
+            <!-- Assigned Subject List Table -->
+            <h6 class="assign-form-label mb-3" style="font-size:18px;">Assigned Subjects</h6>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Subject</th>
+                            <th>Topic</th>
+                            <th>Difficulty</th>
+                            <th style="width:130px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mathematics</td>
+                            <td>Algebra</td>
+                            <td><span class="badge-active">Medium</span></td>
+                            <td>
+                                <button class="action-btn" style="background:#ffe6e6;color:#d9534f;">Remove</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Physics</td>
+                            <td>Mechanics</td>
+                            <td><span class="badge-active">Hard</span></td>
+                            <td>
+                                <button class="action-btn" style="background:#ffe6e6;color:#d9534f;">Remove</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,64 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<div class="container-fluid px-4">
+    <h4 class="mt-4 mb-4 fw-semibold">Question Bank – Import / Export</h4>
+
+    <!-- IMPORT SECTION -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-white fw-bold">
+            Import Question Bank
+        </div>
+        <div class="card-body">
+
+            <!-- File Upload -->
+            <div class="row mb-3">
+                <label class="col-sm-2 col-form-label">Upload File</label>
+                <div class="col-sm-8">
+                    <input type="file" class="form-control" accept=".xlsx,.csv">
+                    <small class="text-muted">Supported formats: .xlsx, .csv</small>
+                </div>
+                <div class="col-sm-2">
+                    <button class="btn btn-primary w-100">
+                        <i class="bi bi-upload"></i> Import
+                    </button>
+                </div>
+            </div>
+
+            <!-- Template Download -->
+            <div class="row mb-3">
+                <label class="col-sm-2 col-form-label">Download Template</label>
+                <div class="col-sm-10">
+                    <button class="btn btn-outline-secondary">
+                        <i class="bi bi-file-earmark-arrow-down"></i> Download Sample Excel Template
+                    </button>
+                </div>
+            </div>
+
+            <!-- Import Summary / Notes -->
+            <div class="alert alert-info mt-4">
+                ✔ Make sure your file matches the template format.
+                ✔ Supports Subject, Topic, Difficulty, Question, Options, Correct Answer.
+                ✔ Large imports may take up to 1 minute.
+            </div>
+
+        </div>
+    </div>
+
+    <!-- EXPORT SECTION -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-white fw-bold">
+            Export Question Bank
+        </div>
+        <div class="card-body text-center">
+
+            <button class="btn btn-success px-4">
+                <i class="bi bi-download"></i> Export All Questions
+            </button>
+
+        </div>
+    </div>
+
+</div>

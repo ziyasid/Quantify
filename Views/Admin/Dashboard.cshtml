@@ -1,0 +1,196 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    .main-layout {
+        display: flex;
+        width: 100%;
+    }
+
+    .content-area {
+        flex-grow: 1;
+        padding: 20px;
+        background-color: #fff;
+    }
+
+    .test-form-container { background:#fff; border:2px solid #0099d8; border-radius:2px; margin:16px 0; box-sizing:border-box; }
+    .test-form-header { background:#0099d8; color:#fff; font-size:22px; font-weight:600; padding:14px 22px; border-bottom:1px solid #0099d8; }
+    .test-form-body { padding:32px 22px 22px 22px; }
+
+    .sidebar {
+        width: 250px;
+        background: #f3f3f3;
+        border-right: 1px solid #ddd;
+        height: 100vh;
+        overflow-y: auto;
+        flex-shrink: 0;
+    }
+
+    .menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .menu-item > a {
+        display: flex;
+        align-items: center;
+        padding: 14px 12px;
+        text-decoration: none;
+        color: #444;
+        font-size: 15px;
+        background: #f7f7f7;
+        border-bottom: 1px solid #e5e5e5;
+        position: relative;
+    }
+
+        .menu-item > a:hover {
+            background: #eaeaea;
+        }
+
+    .icon {
+        margin-right: 10px;
+        width: 20px;
+        text-align: center;
+    }
+
+    .arrow {
+        margin-left: auto;
+        transition: 0.3s;
+    }
+
+    .menu-item.active > a {
+        border-left: 4px solid #0b90ff;
+        background: #e9f3ff;
+    }
+
+    .submenu {
+        display: none;
+        background: #fff;
+    }
+
+        .submenu li a {
+            padding: 10px 36px;
+            display: block;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            color: #555;
+        }
+
+            .submenu li a:hover {
+                background: #f0f0f0;
+            }
+
+    .menu-item.open > .submenu {
+        display: block;
+    }
+
+    .menu-item.open > a .arrow {
+        transform: rotate(90deg);
+    }
+
+</style>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<div class="main-layout">
+
+    <div class="sidebar bg-light border-end">
+        <div class="list-group list-group-flush">
+
+            <a class="list-group-item list-group-item-action d-flex align-items-center"
+               data-bs-toggle="collapse" href="#studentMgmt">
+                <i class="bi bi-people me-2"></i> Student Management
+                <i class="bi bi-chevron-right ms-auto"></i>
+            </a>
+            <div class="collapse" id="studentMgmt">
+                @* <a href="/Admin/CreateStudent" class="list-group-item ps-5">Create Student Account</a> *@
+                <a href="/Admin/StudentManager" class="list-group-item ps-5">View / Verify Students</a>
+                <a href="/Admin/LoginIssues" class="list-group-item ps-5">Manage Login Issues</a>
+                @* <a href="#" class="list-group-item ps-5">User Reports</a> *@
+            </div>
+
+            <a class="list-group-item list-group-item-action d-flex align-items-center"
+               data-bs-toggle="collapse" href="#instituteMgmt">
+                <i class="bi bi-building me-2"></i> Institute Management
+                <i class="bi bi-chevron-right ms-auto"></i>
+            </a>
+            <div class="collapse" id="instituteMgmt">
+                <a href="/Admin/InstituteManager" class="list-group-item ps-5">View Institute</a>
+                @* <a href="/Admin/InactiveManager" class="list-group-item ps-5">Reject Applications</a> *@
+                <a href="/Admin/SubscriptionManager" class="list-group-item ps-5">Manage Subscription Plans</a>
+                <a href="/Admin/InactiveManager" class="list-group-item ps-5">Suspend / Delete Institutes</a>
+            </div>
+
+            <a class="list-group-item list-group-item-action d-flex align-items-center"
+               data-bs-toggle="collapse" href="#subjectMgmt">
+                <i class="bi bi-journal-bookmark me-2"></i> Subject Management
+                <i class="bi bi-chevron-right ms-auto"></i>
+            </a>
+            <div class="collapse" id="subjectMgmt">
+                <a href="/Admin/SubjectManager" class="list-group-item ps-5">Add / Edit / Delete Subjects</a>
+                <a href="/Admin/AssignSubjectManager" class="list-group-item ps-5">Assign Subjects to Institutes</a>
+                <a href="/Admin/AssignSubjectToTest" class="list-group-item ps-5">Assign Subjects to Tests</a>
+            </div>
+
+            <a class="list-group-item list-group-item-action d-flex align-items-center"
+               data-bs-toggle="collapse" href="#questionnaireMgmt">
+                <i class="bi bi-list-check me-2"></i> Questionnaire Management
+                <i class="bi bi-chevron-right ms-auto"></i>
+            </a>
+            <div class="collapse" id="questionnaireMgmt">
+                <a href="/Admin/Question" class="list-group-item ps-5">Create Questions</a>
+                <a href="/Admin/AllQuestions" class="list-group-item ps-5">All Questions</a>
+                <a href="/Admin/Questionlist" class="list-group-item ps-5">Import/Export Questions</a>
+                @* <a href="#" class="list-group-item ps-5">Import Question Bank</a> *@
+                @* <a href="#" class="list-group-item ps-5">Export Question Bank</a> *@
+            </div>
+
+            <a class="list-group-item list-group-item-action d-flex align-items-center"
+               data-bs-toggle="collapse" href="#testMgmt">
+                <i class="bi bi-clipboard-check me-2"></i> Test Management
+                <i class="bi bi-chevron-right ms-auto"></i>
+            </a>
+            <div class="collapse" id="testMgmt">
+                <a href="/Admin/Test" class="list-group-item ps-5">Create Test</a>
+                <a href="/Admin/MonitorTest" class="list-group-item ps-5">Monitor Test</a>
+                <a href="/Admin/ApprovedByInstitute" class="list-group-item ps-5">Approve Institute Tests</a>
+                <a href="/Admin/gradePattern" class="list-group-item ps-5">Set Grading Patterns & Evaluation Rules</a>
+                @* <a href="#" class="list-group-item ps-5">System Usage Reports</a> *@
+            </div>
+
+        </div>
+    </div>
+    <div class="content-area">
+        <div class="test-form-container">
+            <div class="test-form-header">Dashboard</div>
+            <div class="test-form-body">
+                <h5 style="font-weight:600; color:#555;">Overview</h5>
+                <p class="mb-0" style="color:#666;">Use the menu on the left to manage students, institutes, subjects, tests and questions.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+<script>
+    document.querySelectorAll('[data-bs-toggle="collapse"]').forEach(trigger => {
+
+        const targetSelector = trigger.getAttribute('href');
+        const target = document.querySelector(targetSelector);
+        const arrow = trigger.querySelector('.bi-chevron-right');
+
+        if (!target || !arrow) return;
+
+        target.addEventListener('show.bs.collapse', () => {
+            arrow.style.transform = "rotate(90deg)";
+        });
+
+        target.addEventListener('hide.bs.collapse', () => {
+            arrow.style.transform = "rotate(0deg)";
+        });
+    });
+</script>

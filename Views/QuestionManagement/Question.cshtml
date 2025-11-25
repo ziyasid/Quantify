@@ -1,0 +1,150 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<div class="container mt-4">
+    <h3>Create Question</h3>
+
+    <form method="post" enctype="multipart/form-data">
+        <div class="card mt-3">
+            <div class="card-header bg-info text-white">
+                Enter Question Detail
+            </div>
+            <div class="card-body">
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Subject</label>
+                    <div class="col-sm-10">
+                        <select class="form-select" name="subject">
+                            <option>Physics2</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Question Code</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" name="questionCode" placeholder="FGFH534">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Question Text</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" name="questionText" placeholder="Some text here">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Question Explanatory Text</label>
+                    <div class="col-sm-10">
+                        <textarea class="form-control" name="explanatoryText" rows="4" placeholder="Some more text here"></textarea>
+                    </div>
+                </div>
+
+                <!-- Topic -->
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Topic</label>
+                    <div class="col-sm-10">
+                        <select class="form-select">
+                            <option value="">Select Topic</option>
+                            <option value="Optics">Optics</option>
+                            <option value="Electricity">Electricity</option>
+                            <option value="Motion">Motion</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Difficulty Level -->
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Difficulty Level</label>
+                    <div class="col-sm-10">
+                        <select class="form-select">
+                            <option value="">Select Difficulty</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Option Format Checkbox -->
+                <div class="form-check mb-3">
+                    <input type="checkbox" class="form-check-input" name="optionFormat">
+                    <label class="form-check-label">Option format</label>
+                </div>
+
+                <!-- Options -->
+                <div class="row mb-2">
+                    <div class="col-sm-2 d-flex align-items-center">
+                        <input type="radio" name="correctAnswer">
+                        <span class="ms-2">Correct Answer</span>
+                    </div>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" name="option1" placeholder="1">
+                    </div>
+                </div>
+
+                <div class="row mb-2">
+                    <div class="col-sm-2 d-flex align-items-center">
+                        <input type="radio" name="correctAnswer" checked>
+                        <span class="ms-2">Correct Answer</span>
+                    </div>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" name="option2" placeholder="2">
+                    </div>
+                </div>
+
+                <div class="row mb-2">
+                    <div class="col-sm-2 d-flex align-items-center">
+                        <input type="radio" name="correctAnswer">
+                        <span class="ms-2">Correct Answer</span>
+                    </div>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" name="option3" placeholder="3">
+                    </div>
+                </div>
+
+                <div class="row mb-2">
+                    <div class="col-sm-2 d-flex align-items-center">
+                        <input type="radio" name="correctAnswer">
+                        <span class="ms-2">Correct Answer</span>
+                    </div>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" name="option4" placeholder="4">
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-sm-2 d-flex align-items-center">
+                        <input type="radio" name="correctAnswer">
+                        <span class="ms-2">Correct Answer</span>
+                    </div>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" name="option5" placeholder="5">
+                    </div>
+                </div>
+
+                <!-- Manual Entry Button -->
+                <button type="submit" name="handler" value="SaveManual" class="btn btn-primary mt-3">Save Question</button>
+
+                @* <hr> *@
+
+                <!-- Upload Questions Feature (New Section) -->
+              @*   <h5 class="text-info">Upload Questions</h5>
+                <p class="text-muted" style="margin-top: -10px;">Upload Excel / CSV containing multiple questions</p>
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Upload File</label>
+                    <div class="col-sm-10">
+                        <input type="file" class="form-control" name="uploadFile" accept=".xlsx,.xls,.csv,.txt,.doc,.docx,.pdf">
+                    </div>
+                </div>
+
+                <button type="submit" name="handler" value="UploadFile" class="btn btn-info">Upload</button> *@
+
+            </div>
+        </div>
+    </form>
+</div>

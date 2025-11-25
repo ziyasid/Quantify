@@ -1,0 +1,222 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@{
+    ViewData["Title"] = "All Questions";
+}
+<style>
+.question-form-container {
+    background: #fff;
+    border: 2px solid #0099d8;
+    border-radius: 2px;
+    margin: 16px 0;
+    box-sizing: border-box;
+}
+.question-form-header {
+    background: #0099d8;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 600;
+    padding: 14px 22px;
+    border-bottom: 1px solid #0099d8;
+}
+.question-form-body {
+    padding: 32px 22px 22px 22px;
+}
+.question-form-label {
+    font-weight: 600;
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #555;
+}
+.question-form-input, .question-form-select {
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    padding: 10px 12px;
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: #888;
+    background: #fff;
+}
+table tbody tr:nth-child(even) {
+    background: #eaf3ff;
+}
+table tbody tr:nth-child(odd) {
+    background: white;
+}
+table thead {
+    background: #f1faff;
+}
+.icon-btn {
+    color: #0275d8;
+    font-size: 18px;
+    cursor: pointer;
+}
+.icon-btn.delete {
+    color: #0d6efd;
+}
+.icon-btn:hover {
+    opacity: 0.7;
+}
+.btn-sm {
+    font-size: 16px;
+    padding: 6px 18px;
+    border-radius: 2px;
+}
+</style>
+<div class="container-fluid px-4">
+    <div class="question-form-container">
+        <div class="question-form-header">
+            Question Bank – All Questions
+        </div>
+        <div class="question-form-body">
+            <!-- FILTERS -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <div class="row g-3 align-items-end">
+                        <!-- Subject Filter -->
+                        <div class="col-md-4">
+                            <label class="question-form-label">Filter by Subject</label>
+                            <select id="subjectFilter" class="question-form-select">
+                                <option value="">All Subjects</option>
+                                <option>Mathematics</option>
+                                <option>Physics</option>
+                                <option>Chemistry</option>
+                                <option>Biology</option>
+                            </select>
+                        </div>
+                        <!-- Topic Filter -->
+                        <div class="col-md-4">
+                            <label class="question-form-label">Filter by Topic</label>
+                            <select id="topicFilter" class="question-form-select">
+                                <option value="">All Topics</option>
+                                <option>Algebra</option>
+                                <option>Mechanics</option>
+                                <option>Organic Chemistry</option>
+                                <option>Human Body</option>
+                            </select>
+                        </div>
+                        <!-- Search -->
+                        <div class="col-md-4">
+                            <label class="question-form-label">Search Question</label>
+                            <input id="searchBox" type="text" class="question-form-input" placeholder="Search...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- QUESTIONS TABLE -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-white fw-bold">
+                    All Questions
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="questionsTable" class="table table-bordered table-striped align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width:6%;">Sr.No</th>
+                                    <th style="width:15%;">Subject</th>
+                                    <th style="width:15%;">Topic</th>
+                                    <th style="width:40%;">Question</th>
+                                    <th style="width:10%;">Difficulty</th>
+                                    @* <th style="width:7%;">Edit</th> *@
+                                    @* <th style="width:7%;">Delete</th> *@
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- SAMPLE ROWS (replace with Model data later) -->
+                                <tr>
+                                    <td>1</td>
+                                    <td>Mathematics</td>
+                                    <td>Algebra</td>
+                                    <td>What is the value of (a+b)²?</td>
+                                    <td>Easy</td>
+                                    @* <td class="text-center">
+                                        <a asp-action="Edit" asp-route-id="1" class="icon-btn">
+                                            <i class="bi bi-pencil-square fs-5"></i>
+                                        </a>
+                                    </td>
+                                    <td class="text-center">
+                                        <a asp-action="Delete" asp-route-id="1" class="icon-btn delete">
+                                            <i class="bi bi-trash fs-5"></i>
+                                        </a>
+                                    </td> *@
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Physics</td>
+                                    <td>Mechanics</td>
+                                    <td>State Newton’s Second Law.</td>
+                                    <td>Medium</td>
+                                    @* <td class="text-center">
+                                        <a asp-action="Edit" asp-route-id="2" class="icon-btn">
+                                            <i class="bi bi-pencil-square fs-5"></i>
+                                        </a>
+                                    </td>
+                                    <td class="text-center">
+                                        <a asp-action="Delete" asp-route-id="2" class="icon-btn delete">
+                                            <i class="bi bi-trash fs-5"></i>
+                                        </a>
+                                    </td> *@
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Chemistry</td>
+                                    <td>Organic Chemistry</td>
+                                    <td>Name the functional group in alcohols.</td>
+                                    <td>Easy</td>
+                                    @* <td class="text-center">
+                                        <a asp-action="Edit" asp-route-id="3" class="icon-btn">
+                                            <i class="bi bi-pencil-square fs-5"></i>
+                                        </a>
+                                    </td>
+                                    <td class="text-center">
+                                        <a asp-action="Delete" asp-route-id="3" class="icon-btn delete">
+                                            <i class="bi bi-trash fs-5"></i>
+                                        </a>
+                                    </td> *@
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- PAGINATION -->
+                    <div class="d-flex justify-content-between mt-3">
+                        <span>Showing 1 to 10 of 50 entries</span>
+                        <div>
+                            <button class="btn btn-sm btn-outline-secondary">Previous</button>
+                            <button class="btn btn-sm btn-outline-secondary">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- CLIENT-SIDE FILTER SCRIPT -->
+<script>
+    const subjectFilter = document.getElementById("subjectFilter");
+    const topicFilter = document.getElementById("topicFilter");
+    const searchBox = document.getElementById("searchBox");
+    const tableRows = document.querySelectorAll("#questionsTable tbody tr");
+    function filterTable() {
+        const subject = subjectFilter.value.toLowerCase();
+        const topic = topicFilter.value.toLowerCase();
+        const search = searchBox.value.toLowerCase();
+        tableRows.forEach(row => {
+            const rowSubject = row.children[1].innerText.toLowerCase();
+            const rowTopic = row.children[2].innerText.toLowerCase();
+            const rowQuestion = row.children[3].innerText.toLowerCase();
+            const match =
+                (subject === "" || rowSubject.includes(subject)) &&
+                (topic === "" || rowTopic.includes(topic)) &&
+                (search === "" || rowQuestion.includes(search));
+            row.style.display = match ? "" : "none";
+        });
+    }
+    subjectFilter.addEventListener("change", filterTable);
+    topicFilter.addEventListener("change", filterTable);
+    searchBox.addEventListener("keyup", filterTable);
+</script>

@@ -1,0 +1,245 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<style>
+    .assign-form-container {
+        background: #fff;
+        border: 2px solid #0099d8;
+        border-radius: 2px;
+        margin: 16px 0;
+        box-sizing: border-box;
+    }
+
+    .assign-form-header {
+        background: #0099d8;
+        color: #fff;
+        font-size: 22px;
+        font-weight: 600;
+        padding: 14px 22px;
+        border-bottom: 1px solid #0099d8;
+    }
+
+    .assign-form-body {
+        padding: 32px 22px 22px 22px;
+    }
+
+    .assign-form-label {
+        font-weight: 600;
+        font-size: 18px;
+        margin-bottom: 8px;
+        color: #555;
+        display: block;
+    }
+
+    .assign-input {
+        width: 100%;
+        border: 1px solid #ccc;
+        border-radius: 2px;
+        padding: 10px 12px;
+        font-size: 16px;
+        margin-bottom: 18px;
+        color: #555;
+        background: #fff;
+    }
+
+    .action-btn {
+        min-width: 90px;
+        font-size: 16px;
+        border-radius: 2px;
+        border: none;
+        padding: 8px 18px;
+        cursor: pointer;
+    }
+
+    .form-section {
+        border: 1px solid #ccc;
+        border-radius: 2px;
+        margin-bottom: 20px;
+        background: #f9f9f9;
+    }
+
+    .form-section-header {
+        background: #0099d8;
+        color: #fff;
+        font-weight: 600;
+        padding: 10px 15px;
+        border-bottom: 1px solid #0099d8;
+        font-size: 18px;
+    }
+
+    .form-section-body {
+        padding: 20px 15px;
+    }
+
+    /* Added styling for Register button */
+    .btn-submit {
+        background: #0099d8;
+        color: #fff;
+        font-size: 18px;
+        font-weight: 500;
+        border: none;
+        border-radius: 2px;
+        padding: 10px 26px;
+        cursor: pointer;
+        display: inline-block;
+        transition: background .2s ease;
+    }
+    .btn-submit:hover { background:#007bb5; }
+    .btn-submit:active { background:#00679a; }
+</style>
+
+<div class="container mt-4">
+
+    @* <h2 class="mb-3">Create Student Account</h2> *@
+
+    <div class="assign-form-container">
+        <div class="assign-form-header">
+            Student Registration Form
+        </div>
+
+        <div class="assign-form-body">
+            <form>
+
+                <!-- Name -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="assign-form-label">First Name<span class="text-danger">*</span></label>
+                        <input class="assign-input" placeholder="" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="assign-form-label">Last Name<span class="text-danger">*</span></label>
+                        <input class="assign-input" placeholder="" />
+                    </div>
+                </div>
+
+                <!-- D.O.B & Gender -->
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="assign-form-label">D.O.B</label>
+                        <input type="date" class="assign-input" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="assign-form-label">Gender</label><br />
+                        <label><input type="radio" name="gender" /> Male</label>
+                        <label style="margin-left:20px;"><input type="radio" name="gender" /> Female</label>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <label class="assign-form-label">Education</label><br />
+                <label><input type="checkbox" /> High School</label>
+                <label style="margin-left:20px;"><input type="checkbox" /> Under Graduate</label>
+                <label style="margin-left:20px;"><input type="checkbox" /> Degree</label>
+                <label style="margin-left:20px;"><input type="checkbox" /> Post Graduate</label>
+
+                <br /><br />
+
+                <!-- Permanent Address -->
+                <div class="form-section">
+                    <div class="form-section-header">Permanent Address</div>
+                    <div class="form-section-body">
+                        <label class="assign-form-label">Address<span class="text-danger">*</span></label>
+                        <input class="assign-input" />
+
+                        <label class="assign-form-label">Landmark<span class="text-danger">*</span></label>
+                        <input class="assign-input" />
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="assign-form-label">City<span class="text-danger">*</span></label>
+                                <input class="assign-input" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="assign-form-label">Pin Code<span class="text-danger">*</span></label>
+                                <input class="assign-input" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Correspondence Address -->
+                <div class="form-section">
+                    <div class="form-section-header">Correspondence Address</div>
+                    <div class="form-section-body">
+                        <label><input type="checkbox" id="sameAsAbove" /> Same as above</label><br /><br />
+
+                        <label class="assign-form-label">Address</label>
+                        <input class="assign-input" />
+
+                        <label class="assign-form-label">Landmark</label>
+                        <input class="assign-input" />
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="assign-form-label">City</label>
+                                <input class="assign-input" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="assign-form-label">Pin Code</label>
+                                <input class="assign-input" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="assign-form-label">Mobile<span class="text-danger">*</span></label>
+                        <input class="assign-input" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="assign-form-label">Phone</label>
+                        <input class="assign-input" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="assign-form-label">Email<span class="text-danger">*</span></label>
+                        <input class="assign-input" value="ad@min.com" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="assign-form-label">Introduced By</label>
+                        <input class="assign-input" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="assign-form-label">Password<span class="text-danger">*</span></label>
+                        <input type="password" class="assign-input" value="..." />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="assign-form-label">Confirm Password<span class="text-danger">*</span></label>
+                        <input type="password" class="assign-input" />
+                    </div>
+                </div>
+
+                <br />
+                <div class="text-end">
+                    <button type="submit" class="btn-submit">Register</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // copy address fields
+    document.getElementById("sameAsAbove").addEventListener("change", function () {
+        if (this.checked) {
+            var p = document.querySelectorAll(".form-section")[0].querySelectorAll("input");
+            var c = document.querySelectorAll(".form-section")[1].querySelectorAll("input");
+
+            c[0].value = p[0].value; 
+            c[1].value = p[1].value; 
+            c[2].value = p[2].value; 
+            c[3].value = p[3].value; 
+        }
+    });
+</script>

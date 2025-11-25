@@ -1,0 +1,106 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<style>
+.test-form-container {
+    background: #fff;
+    border: 2px solid #0099d8;
+    border-radius: 2px;
+    margin: 16px 0;
+    box-sizing: border-box;
+}
+.test-form-header {
+    background: #0099d8;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 600;
+    padding: 14px 22px;
+    border-bottom: 1px solid #0099d8;
+}
+.test-form-body {
+    padding: 32px 22px 22px 22px;
+}
+table tbody tr:nth-child(even) {
+    background: #eaf3ff;
+}
+table tbody tr:nth-child(odd) {
+    background: white;
+}
+table thead {
+    background: #f1faff;
+}
+.icon-btn {
+    color: #0275d8;
+    font-size: 18px;
+    cursor: pointer;
+}
+.icon-btn.delete {
+    color: #0d6efd;
+}
+.icon-btn:hover {
+    opacity: 0.7;
+}
+.btn-sm {
+    font-size: 16px;
+    padding: 6px 18px;
+    border-radius: 2px;
+}
+</style>
+<div class="container mt-4">
+    <div class="test-form-container">
+        <div class="test-form-header">
+            Tests Approved By Institute
+        </div>
+        <div class="test-form-body">
+            <table class="table table-bordered" id="approvedTable">
+                <thead>
+                    <tr>
+                        <th>Sr.No</th>
+                        <th>Test Code</th>
+                        <th>Test Name</th>
+                        <th>Institute</th>
+                        <th>Cost</th>
+                        <th>Validity</th>
+                        <th>Duration</th>
+                        <th>Approve</th>
+                        <th>Reject</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>INST-1001</td>
+                        <td>Physics Final</td>
+                        <td>ABC Institute</td>
+                        <td>500</td>
+                        <td>6</td>
+                        <td>02:00</td>
+                        <td>
+                            <button class="btn btn-sm btn-success">Approve</button>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-danger">Reject</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>INST-1002</td>
+                        <td>Chemistry Quiz</td>
+                        <td>XYZ Academy</td>
+                        <td>300</td>
+                        <td>12</td>
+                        <td>01:30</td>
+                        <td>
+                            <button class="btn btn-sm btn-success">Approve</button>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-danger">Reject</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

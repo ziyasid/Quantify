@@ -1,0 +1,223 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+    .test-form-container {
+        background: #fff;
+        border: 2px solid #0099d8;
+        border-radius: 2px;
+        margin: 16px 0;
+        box-sizing: border-box;
+    }
+
+    .test-form-header {
+        background: #0099d8;
+        color: #fff;
+        font-size: 22px;
+        font-weight: 600;
+        padding: 14px 22px;
+        border-bottom: 1px solid #0099d8;
+    }
+
+    .test-form-body {
+        padding: 32px 22px 22px 22px;
+    }
+
+    table tbody tr:nth-child(even) {
+        background: #eaf3ff;
+    }
+
+    table tbody tr:nth-child(odd) {
+        background: white;
+    }
+
+    table thead {
+        background: #f1faff;
+    }
+
+    .icon-btn {
+        color: #0275d8;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+        .icon-btn.delete {
+            color: #0d6efd;
+        }
+
+        .icon-btn:hover {
+            opacity: 0.7;
+        }
+
+    .btn-sm {
+        font-size: 16px;
+        padding: 6px 18px;
+        border-radius: 2px;
+    }
+
+    @@keyframes fadeOut {
+        from {
+            opacity: 1;
+        }
+        to {
+            opacity: 0;
+        }
+    }
+</style>
+<div class="container mt-4">
+    <div class="test-form-container">
+
+        <div class="test-form-header">
+            Test Details
+        </div>
+
+        <div class="test-form-body">
+
+            <!-- Top Controls -->
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                    Show
+                    <select class="form-select d-inline-block" style="width:70px;">
+                        <option>10</option>
+                        <option>25</option>
+                        <option>50</option>
+                    </select>
+                    entries
+                </div>
+
+                <div>
+                    Search:
+                    <input type="text" class="form-control d-inline-block" style="width:200px;">
+                </div>
+            </div>
+
+            <!-- Table -->
+            <table class="table table-bordered" id="testTable">
+                <thead>
+                    <tr>
+                        <th>Sr.No</th>
+                        <th>Test Code</th>
+                        <th>Test Name</th>
+                        <th>Cost</th>
+                        <th>Validity</th>
+                        <th>Duration</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr data-test-id="1">
+                        <td>1</td>
+                        <td>IEEE-7868</td>
+                        <td>IEEE</td>
+                        <td>500</td>
+                        <td>2</td>
+                        <td>03:00</td>
+                        <td>
+                            <a href="/Admin/Test?id=1" class="icon-btn">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                        </td>
+                        <td>
+                            <a href="#" class="icon-btn delete-btn">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr data-test-id="2">
+                        <td>2</td>
+                        <td>T23-023</td>
+                        <td>PCM quick test</td>
+                        <td>1200</td>
+                        <td>10</td>
+                        <td>01:30</td>
+                        <td>
+                            <a href="/Admin/Test?id=2" class="icon-btn">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                        </td>
+                        <td>
+                            <a href="#" class="icon-btn delete-btn">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr data-test-id="3">
+                        <td>3</td>
+                        <td>gktest201901</td>
+                        <td>GK Test 2019</td>
+                        <td>100</td>
+                        <td>1</td>
+                        <td>01:00</td>
+                        <td>
+                            <a href="/Admin/Test?id=3" class="icon-btn">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                        </td>
+                        <td>
+                            <a href="#" class="icon-btn delete-btn">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr data-test-id="4">
+                        <td>4</td>
+                        <td>GN-01</td>
+                        <td>General Knowledge Test</td>
+                        <td>4</td>
+                        <td>1</td>
+                        <td>01:00</td>
+                        <td>
+                            <a href="/Admin/Test?id=4" class="icon-btn">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                        </td>
+                        <td>
+                            <a href="#" class="icon-btn delete-btn">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            <div class="d-flex justify-content-between mt-2">
+                <div>Showing 1 to 4 of 11 entries</div>
+                <div>
+                    <button class="btn btn-sm btn-light border">&lt; Previous</button>
+                    <button class="btn btn-sm btn-light border">Next &gt;</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Handle delete button clicks
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const row = this.closest('tr');
+            const testCode = row.querySelector('td:nth-child(2)').innerText;
+            
+            if (confirm(`Are you sure you want to delete the test "${testCode}"?`)) {
+                row.style.animation = 'fadeOut 0.3s ease-out';
+                setTimeout(() => {
+                    row.remove();
+                }, 300);
+            }
+        });
+    });
+</script>

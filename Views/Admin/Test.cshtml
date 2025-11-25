@@ -1,0 +1,149 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<style>
+.test-form-container {
+    background: #fff;
+    border: 2px solid #0099d8;
+    border-radius: 2px;
+    margin: 16px 0;
+    box-sizing: border-box;
+}
+.test-form-header {
+    background: #0099d8;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 600;
+    padding: 14px 22px;
+    border-bottom: 1px solid #0099d8;
+}
+.test-form-body {
+    padding: 32px 22px 22px 22px;
+}
+.test-form-label {
+    font-weight: 600;
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: #555;
+}
+.test-form-label-small {
+    font-weight: 600;
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #555;
+}
+.test-form-input, .test-form-select, .test-form-textarea {
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    padding: 10px 12px;
+    font-size: 20px;
+    margin-bottom: 18px;
+    color: #888;
+    background: #fff;
+}
+.test-form-textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+.test-form-row {
+    display: flex;
+    gap: 24px;
+}
+.test-form-col {
+    flex: 1;
+}
+.test-form-duration-row {
+    display: flex;
+    gap: 24px;
+    align-items: flex-end;
+}
+.test-form-duration-label {
+    font-weight: 600;
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #555;
+}
+.test-form-submit {
+    background: #0099d8;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+    border: none;
+    border-radius: 2px;
+    padding: 10px 28px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+.test-form-submit:hover {
+    background: #007bb5;
+}
+</style>
+<div class="container mt-4">
+    <div class="test-form-container">
+        <div class="test-form-header">
+            Test Form
+        </div>
+        <div class="test-form-body">
+            <form>
+                <div class="test-form-row">
+                    <div class="test-form-col">
+                        <label class="test-form-label">Test Name</label>
+                        <input type="text" class="test-form-input" placeholder="Enter Test Name">
+                    </div>
+                    <div class="test-form-col">
+                        <label class="test-form-label">Test Code</label>
+                        <input type="text" class="test-form-input" placeholder="Enter Test Code">
+                    </div>
+                </div>
+                <div>
+                    <label class="test-form-label">Description</label>
+                    <textarea class="test-form-textarea" placeholder="Enter Description"></textarea>
+                </div>
+                <div class="test-form-row">
+                    <div class="test-form-col">
+                        <label class="test-form-label">Test Price</label>
+                        <input type="text" class="test-form-input" placeholder="Enter Test Price">
+                    </div>
+                    <div class="test-form-col">
+                        <label class="test-form-label">Validity(In Month)</label>
+                        <select class="test-form-select">
+                            <option selected>Select</option>
+                            <option>6</option>
+                            <option>10</option>
+                            <option>12</option>
+                            <option>24</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="test-form-duration-label">Test Duration:</div>
+                <div class="test-form-duration-row">
+                    <div class="test-form-col">
+                        <label class="test-form-label-small">Hours</label>
+                        <select class="test-form-select">
+                            <option>00</option>
+                            <option>01</option>
+                            <option>02</option>
+                            <option>03</option>
+                            <option>04</option>
+                        </select>
+                    </div>
+                    <div class="test-form-col">
+                        <label class="test-form-label-small">Minutes</label>
+                        <select class="test-form-select">
+                            <option>00</option>
+                            <option>05</option>
+                            <option>11</option>
+                            <option>15</option>
+                            <option>30</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="test-form-submit">Submit</button>
+            </form>
+        </div>
+    </div>
+</div>
+
